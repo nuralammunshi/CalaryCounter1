@@ -1,0 +1,97 @@
+{% extends 'master/base.html' %}
+
+{% block content %}
+<style>
+    body {
+        background: linear-gradient(135deg, #eef2f3, #dfe9f3);
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .profile-form {
+        max-width: 500px;
+        margin: 60px auto;
+        background: #ffffff;
+        padding: 40px 35px;
+        border-radius: 18px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease-in-out;
+    }
+
+    .profile-form:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .profile-form h1 {
+        text-align: center;
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 25px;
+        color: #2c3e50;
+    }
+
+    .profile-form form {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .profile-form form p {
+        margin-bottom: 18px;
+    }
+
+    .profile-form label {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 6px;
+        display: inline-block;
+    }
+
+    .profile-form input,
+    .profile-form select,
+    .profile-form textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        font-size: 15px;
+        outline: none;
+        transition: border 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .profile-form input:focus,
+    .profile-form select:focus,
+    .profile-form textarea:focus {
+        border-color: #4e73df;
+        box-shadow: 0 0 6px rgba(78, 115, 223, 0.3);
+    }
+
+    .profile-form input[type="submit"] {
+        background: #4e73df;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+        padding: 12px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(78, 115, 223, 0.3);
+        transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .profile-form input[type="submit"]:hover {
+        background: #2e59d9;
+        transform: scale(1.03);
+    }
+</style>
+
+<div class="profile-form">
+    <h1>Update Profile</h1>
+
+    <form action="" method="POST">
+        {% csrf_token %}
+        {{ profile_form.as_p }}
+        <input type="submit" value="Update Profile">
+    </form>
+</div>
+{% endblock content %}

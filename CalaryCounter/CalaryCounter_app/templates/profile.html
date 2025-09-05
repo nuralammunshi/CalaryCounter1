@@ -1,0 +1,90 @@
+{% extends 'master/base.html' %}
+
+{% block content %}
+<style>
+    body {
+        background: linear-gradient(135deg, #eef2f3, #dfe9f3);
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .profile-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 60px 20px;
+    }
+
+    .profile-card {
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        padding: 40px 30px;
+        max-width: 420px;
+        width: 100%;
+        text-align: center;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .profile-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .profile-card h4 {
+        font-size: 24px;
+        font-weight: 700;
+        color: #2d3436;
+        margin-bottom: 20px;
+    }
+
+    .profile-info {
+        text-align: left;
+        margin: 20px 0;
+    }
+
+    .profile-info p {
+        font-size: 16px;
+        color: #555;
+        margin: 10px 0;
+        padding: 10px 15px;
+        border-radius: 10px;
+        background: #f7f9fc;
+        transition: background 0.3s ease;
+    }
+
+    .profile-info p:hover {
+        background: #eaf1f8;
+    }
+
+    .button {
+        display: inline-block;
+        margin-top: 25px;
+        padding: 12px 25px;
+        background: #4e73df;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 10px;
+        text-decoration: none;
+        box-shadow: 0 4px 12px rgba(78, 115, 223, 0.3);
+        transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .button:hover {
+        background: #2e59d9;
+        transform: scale(1.05);
+    }
+</style>
+
+<div class="profile-wrapper">
+    <div class="profile-card">
+        <h4><b>{{request.user.profile_user.Name}}</b></h4>
+        <div class="profile-info">
+            <p>👤 Age: {{request.user.profile_user.Age}}</p>
+            <p>📏 Height: {{request.user.profile_user.Height}} cm</p>
+            <p>⚖️ Weight: {{request.user.profile_user.Weight}} kg</p>
+        </div>
+        <a href="{% url 'profile_update' %}" class="button">Update Profile</a>
+    </div>
+</div>
+{% endblock content %}

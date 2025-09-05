@@ -1,0 +1,168 @@
+{% extends 'master/base.html' %}
+
+{% block content %}
+<style>
+    body {
+        background: linear-gradient(135deg, #dfe9f3, #ffffff);
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Glass cards */
+    .card {
+        border-radius: 20px;
+        backdrop-filter: blur(12px);
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    .card-body h5 {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+    .card-body p {
+        font-size: 15px;
+        font-weight: 500;
+        color: #444;
+    }
+
+    /* Different accent colors */
+    .card-warning { border-left: 6px solid #ffb347; }
+    .card-danger { border-left: 6px solid #ff5f6d; }
+    .card-secondary { border-left: 6px solid #6a82fb; }
+
+    /* Tables */
+    .table {
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #e3e6f0;
+        background: #fff;
+    }
+    .table thead {
+        background: #6a82fb;
+        background: linear-gradient(135deg, #6a82fb, #fc5c7d);
+        color: #fff;
+        font-size: 15px;
+    }
+    .table tbody tr {
+        transition: background 0.2s ease;
+    }
+    .table tbody tr:hover {
+        background: #f8f9fc;
+    }
+
+    /* Buttons */
+    .btn {
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 6px 14px;
+        transition: all 0.2s ease;
+    }
+    .btn-primary {
+        background: linear-gradient(135deg, #6a82fb, #fc5c7d);
+        border: none;
+    }
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #5f72be, #ec6ead);
+        transform: scale(1.05);
+        box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    }
+    .btn-success, .btn-danger {
+        border: none;
+    }
+    .btn-success:hover {
+        transform: scale(1.05);
+    }
+    .btn-danger:hover {
+        transform: scale(1.05);
+    }
+</style>
+
+<div class="container">
+    <div class="row mt-4 g-4">
+        <div class="col-lg-4 col-md-4 col-sm-6">
+            <div class="card card-warning">
+                <div class="card-body text-center">
+                    <h5>{{today_consumed_calorie.Total_calorie}} kcal</h5>
+                    <p>Today Consumed Calorie</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-6">
+            <div class="card card-danger">
+                <div class="card-body text-center">
+                    <h5>{{BMR}} kcal</h5>
+                    <p>Required Calorie</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-6">
+            <div class="card card-secondary">
+                <div class="card-body text-center">
+                    {% if remaining < 0 %}
+                        <h5>{{remaining}} kcal</h5>
+                        <p>Extra Calorie</p>
+                    {% else %}
+                        <h5>{{remaining}} kcal</h5>
+                        <p>Remaining</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <h2 class="mb-3">Consumed Item List</h2>
+    <a href="{% url 'add_calorie' %}" class="btn btn-primary mb-3">➕ Add Calories Item</a>
+
+    <table class="table table-striped table-bordered align-middle">
+        <thead>
+            <tr>
+                <th>Item Name</th>
+                <th>Calorie</th>
+                <th>Date</th>
+                <th class="text-center">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in dailyconsumed_calorie_item %}
+            <tr>
+                <td>{{item.Item_name}}</td>
+                <td>{{item.Calorie}} kcal</td>
+                <td>{{item.Date}}</td>
+                <td class="text-center">
+                    <a href="{% url 'update_calorie' item.id %}" class="btn btn-success btn-sm">Edit</a>
+                    <a href="{% url 'delete_calorie' item.id %}" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2 class="mt-5 mb-3">Day Wise Total Consumed</h2>
+    <table class="table table-striped table-bordered align-middle">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Calorie</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in total_consumed_data %}
+            <tr>
+                <td>{{item.Date}}</td>
+                <td>{{item.Total_calorie}} kcal</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock content %}
+
